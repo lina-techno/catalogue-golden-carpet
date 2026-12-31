@@ -1,10 +1,10 @@
 # Golden Carpet — Catalogue interactif
 
-**🌐 Démonstration Vercel :** _en attente de déploiement — aucune URL de production vérifiée_.
+**🌐 Démonstration Vercel :** [https://catalogue-golden-carpet-lina-a760.vercel.app](https://catalogue-golden-carpet-lina-a760.vercel.app)
 
 **📂 Code source GitHub :** https://github.com/lina-techno/catalogue-golden-carpet
 
-![Documentation](https://img.shields.io/badge/documentation-fran%C3%A7ais-26507c) ![Déploiement](https://img.shields.io/badge/Vercel-%C3%A0%20configurer-lightgrey)
+![Documentation](https://img.shields.io/badge/documentation-fran%C3%A7ais-26507c) ![Déploiement](https://img.shields.io/badge/Vercel-production-brightgreen)
 
 ---
 
