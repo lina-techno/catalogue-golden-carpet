@@ -1,55 +1,74 @@
-# Golden Carpet — catalogue interactif
+# Golden Carpet — Catalogue interactif
 
-**🌐 Déploiement Vercel :** _en attente d’une URL de production vérifiée_.
+**🌐 Démonstration Vercel :** _en attente de déploiement — aucune URL de production vérifiée_.
 
-**📂 GitHub :** https://github.com/lina-techno/catalogue-golden-carpet
+**📂 Code source GitHub :** https://github.com/lina-techno/catalogue-golden-carpet
 
-![Documentation française](https://img.shields.io/badge/Documentation-Fran%C3%A7ais-275f90) ![Stack](https://img.shields.io/badge/Stack-Web-444) ![Vercel](https://img.shields.io/badge/Vercel-%C3%A0%20configurer-lightgrey)
+![Documentation](https://img.shields.io/badge/documentation-fran%C3%A7ais-26507c) ![Déploiement](https://img.shields.io/badge/Vercel-%C3%A0%20configurer-lightgrey)
 
 ---
 
-## À propos du projet
+## Présentation
 
-Catalogue arabe de tapis de mosquée avec galerie, recherche, coloris, fiches produit et contact commercial.
+Catalogue numérique de tapis de mosquée, adapté aux téléphones et entièrement accessible en arabe. Il intègre une galerie de modèles, des fiches produits, des moyens de contact et un mode hors ligne après installation du contenu.
 
 ## Fonctionnalités
 
-- Galerie responsive et recherche par modèle
-- Aperçu des photographies et des matières
-- Application web installable et consultation hors ligne
-- Gestion du cache par Service Worker
+- Galerie responsive, filtres et aperçu détaillé des modèles.
+- Présentation des coloris et des matières selon les modèles.
+- Contact via les coordonnées commerciales configurées dans le site.
+- Application web installable (PWA) avec icônes et manifeste.
+- Préchargement hors ligne des ressources par Service Worker.
+- Interface arabe et prise en charge du sens RTL.
 
 ## Stack technique
 
-HTML5 · CSS3 · JavaScript · PWA · Service Worker · manifeste Web
+**HTML5 · CSS3 · JavaScript · PWA · Service Worker · Web App Manifest**
 
-## Architecture
+Le projet conserve une architecture légère et indépendante ; aucune migration de framework n’a été introduite inutilement.
 
-`index.html · catalogue.js · catalogue.css · images/ · assets/ · manifest.webmanifest · sw.js`
+## Structure du projet
 
-## Démarrer localement
+```text
+catalogue/
+├── index.html                 # Catalogue et interface
+├── assets/ et images/         # Photographies et ressources graphiques
+├── icons/                     # Icônes d’installation
+├── fonts/                     # Polices hébergées localement (selon le projet)
+├── manifest.webmanifest       # Métadonnées PWA
+├── sw.js                      # Cache hors ligne
+├── tests/test_pwa.py          # Tests navigateur (si disponibles)
+├── vercel.json                # En-têtes HTTP
+└── README.md
+```
+
+## Installation locale
 
 ```bash
 python -m http.server 8000
 ```
 
-Puis ouvrir http://localhost:8000. Pour installer la PWA, utiliser localhost ou HTTPS.
+Ouvrir **http://localhost:8000** dans un navigateur moderne. Le mode PWA nécessite HTTPS en production ou localhost en développement.
 
-## Déploiement Vercel
+## Déploiement sur Vercel
 
-1. Ajouter le **code source de l’archive** à la racine de ce dépôt.
-2. Installer l’intégration GitHub dans l’équipe Vercel **lina** ; sans cette liaison, Vercel refuse l’import automatique de ce dépôt.
-3. Importer le dépôt sur Vercel, avec la branche de production `main` et la racine `./`.
-4. Sélectionner « Other » sans commande de build et conserver `vercel.json` pour les en-têtes HTTP.
-5. Valider les fonctionnalités et remplacer l’indication en tête de ce README par **l’URL Vercel réellement déployée**.
+1. Publier les fichiers à la racine du dépôt GitHub correspondant, sans les fichiers ignorés.
+2. Dans Vercel, installer **l’intégration GitHub** pour le compte ou l’organisation qui détient le dépôt. Cette intégration n’était pas encore installée dans l’équipe vérifiée.
+3. Importer le dépôt, sélectionner la branche `main` et conserver le répertoire racine `./`.
+4. Pour le projet statique, utiliser le préréglage « Other » (aucune commande de build, aucun répertoire de sortie).
+5. Déployer puis **remplacer la ligne « Démonstration Vercel » tout en haut** par l’URL de production réellement retournée par Vercel. Ne pas présenter une adresse théorique comme une application active.
+6. Vérifier la page d’accueil, les principaux parcours, les ressources statiques et les journaux de déploiement.
 
-## Qualité et sécurité
+Une fois la liaison GitHub ↔ Vercel établie, les changements poussés sur `main` peuvent déclencher automatiquement un nouveau déploiement.
 
-- Versionner les sources, mais jamais les secrets ou les dépendances installées.
-- Utiliser les fichiers `.gitignore`, `.editorconfig` et les vérifications de syntaxe.
-- Conserver les licences et attributions des ressources tierces.
-- Le contenu commercial et les médias doivent être autorisés pour une mise en ligne publique.
+## Qualité et maintenance
 
-## Statut de livraison
+- Éditer la configuration locale dans des variables d’environnement non versionnées ; ne jamais publier de clés, jetons ni mots de passe.
+- `.gitignore` exclut les secrets, dépendances, caches et sorties de build, tout en conservant les sources et les ressources essentielles.
+- `.editorconfig` et `.gitattributes` harmonisent les fins de ligne et l’indentation.
+- Les vérifications JavaScript disponibles utilisent `node --check` ; les projets Node peuvent être testés avec `npm test`.
+- Les fichiers de licence et les crédits liés aux ressources tierces doivent être conservés.
 
-La documentation et la configuration Git sont préparées. **La copie intégrale des fichiers de l’archive et son déploiement ne sont pas encore confirmés sur ce dépôt.**
+## Licence et contributions
+
+Consultez le fichier `LICENSE` lorsqu’il est présent. Les images, typographies, données historiques et bibliothèques externes peuvent disposer de droits distincts. Les contributions doivent préserver les fonctionnalités existantes et accompagner toute correction d’une vérification reproductible.
